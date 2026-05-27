@@ -1,68 +1,55 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&display=swap');
 
-html {
-  scroll-behavior: smooth;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
 }
 
-body {
-  margin: 0;
-  background: #020617;
-  color: white;
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+body{
+  font-family:'Orbitron',sans-serif;
+  background:#020617;
+  color:white;
+  overflow-x:hidden;
 }
 
-/* CYBER GRID */
-.pcb-bg {
-  background-color: #020617;
-
-  background-image:
-    radial-gradient(circle at 20% 20%, rgba(0,255,255,0.12) 2px, transparent 2px),
-    radial-gradient(circle at 80% 40%, rgba(0,255,255,0.12) 2px, transparent 2px),
+/* PCB GRID */
+.pcb-bg{
+  position:relative;
+  min-height:100vh;
+  background:
     linear-gradient(rgba(0,255,255,0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0,255,255,0.07) 1px, transparent 1px);
-
-  background-size:
-    120px 120px,
-    160px 160px,
-    40px 40px,
-    40px 40px;
+  background-size:40px 40px;
+  background-color:#020617;
 }
 
-/* GLOW EFFECT */
-.neon-glow {
-  box-shadow:
-    0 0 10px #00f7ff,
-    0 0 20px #00f7ff,
-    0 0 40px #00f7ff;
+/* FLOATING IMAGE */
+.floaty{
+  animation:floaty 4s ease-in-out infinite;
 }
 
-/* FLOATING ANIMATION */
-@keyframes floaty {
-  0% {
-    transform: translateY(0px);
+@keyframes floaty{
+  0%{
+    transform:translateY(0px);
   }
 
-  50% {
-    transform: translateY(-12px);
+  50%{
+    transform:translateY(-15px);
   }
 
-  100% {
-    transform: translateY(0px);
+  100%{
+    transform:translateY(0px);
   }
 }
 
-.floaty {
-  animation: floaty 5s ease-in-out infinite;
-}
+/* PCB TRACES */
+.trace{
+  position:absolute;
+  height:4px;
 
-/* CIRCUIT FLOW */
-
-.trace {
-  position: absolute;
-  height: 4px;
-
-  background: linear-gradient(
+  background:linear-gradient(
     90deg,
     transparent,
     rgba(0,255,255,0.2),
@@ -72,25 +59,25 @@ body {
     transparent
   );
 
-  border-radius: 20px;
+  border-radius:20px;
 
   box-shadow:
     0 0 10px #00f7ff,
     0 0 20px #00f7ff;
 
-  opacity: 0.8;
-  overflow: hidden;
+  opacity:0.8;
+  overflow:hidden;
 }
 
-.trace::after {
-  content: "";
+.trace::after{
+  content:"";
 
-  position: absolute;
+  position:absolute;
 
-  width: 120px;
-  height: 100%;
+  width:120px;
+  height:100%;
 
-  background: linear-gradient(
+  background:linear-gradient(
     90deg,
     transparent,
     white,
@@ -99,15 +86,23 @@ body {
     transparent
   );
 
-  animation: traceFlow 2.5s linear infinite;
+  animation:traceFlow 2.5s linear infinite;
 }
 
-@keyframes traceFlow {
-  0% {
-    left: -120px;
+@keyframes traceFlow{
+  0%{
+    left:-120px;
   }
 
-  100% {
-    left: 100%;
+  100%{
+    left:100%;
   }
+}
+
+/* NEON GLOW */
+.neon-glow{
+  box-shadow:
+    0 0 10px #00f7ff,
+    0 0 20px #00f7ff,
+    0 0 40px #00f7ff;
 }
